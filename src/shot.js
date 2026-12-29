@@ -9,6 +9,8 @@ export const SHOT = {
   time: 'day-to-night',
   /** What stands in the middle at first, on the figure's chest: a year, a name; '' for nothing. */
   title: '2026',
+  /** 1: on the page the film begins again after its end; 0: it holds its last moment. */
+  loop: 1,
   /** When that begins and is done, in shares of the film: of its 20 s, from 5 s slowly to full night at 15 s. */
   duskFrom: 0.25,
   duskUntil: 0.75,

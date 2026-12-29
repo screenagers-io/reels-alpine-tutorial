@@ -49,7 +49,7 @@ async function start() {
   const meadow = makeMeadow()
   const [sky, peaks, figure] = await Promise.all([makeSky(scene), makePeaks(), makeFigure()])
   scene.add(sky.mesh, meadow.group, peaks.group, figure.group)
-  figure.group.traverse((o) => { if (o.isSkinnedMesh) o.material.envNode = sky.bodyLight })
+  for (const material of figure.skin) material.envNode = sky.bodyLight
 
   // The sun (at night the moon), its shadow map over the ground from the camera to some way past the figure.
   const sun = new DirectionalLight(0xffffff, 1)
@@ -200,7 +200,9 @@ async function start() {
     step = 0
   }
   const FULL = 96, GLIDE = 1.2
-  let glide = null, t = 0, step = 0, last = performance.now(), busy = false, resized = false
+  /** How long the last moment is held before the film begins again. */
+  const HOLD = 1.5
+  let looped = SHOT.loop > 0.5, held = 0, glide = null, t = 0, step = 0, last = performance.now(), busy = false, resized = false
   await fit()
   const controls = makeControls({
     length: figure.length, darkAt,
@@ -212,6 +214,8 @@ async function start() {
     onReel: (on) => { reelOn = on; stale = true },
     cloth,
     onCloth: (on) => { cloth = on; stale = true },
+    loop: looped,
+    onLoop: (on) => { looped = on },
     labels,
     onLabels: (on) => { labels = on; stale = true; if (on) reel?.label().catch(console.error) },
     async onSave() {
@@ -248,11 +252,14 @@ async function start() {
       if (glide.done === 1) glide = null
       step = 0
     }
-    if (controls.playing) t = Math.min(figure.length, t + dt)
+    if (controls.playing) {
+      held = t < figure.length ? 0 : held + dt
+      t = looped && held > HOLD ? 0 : Math.min(figure.length, t + dt)
+    }
     showReel(t, controls.playing)
     if (controls.playing) {
       controls.show(t, light ?? darkAt(t))
-      if (t >= figure.length) controls.pause()
+      if (t >= figure.length && !looped) controls.pause()
       picture.draw(0, 1, { focus, prepare: () => { setTime(t); setSun() } }); picture.show()
       step = 0
     } else if (step < FULL) {

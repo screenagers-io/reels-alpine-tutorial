@@ -3,17 +3,20 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { LIGHT } from './light.js'
 import { SHOT } from './shot.js'
+import { dress } from './standin.js'
 import { feet, landHeight } from './world.js'
 
 /**
  * The character: any model with a Mixamo skeleton, made ready by `npm run character`. It is not in the repository
- * (see the README, step 1). SHOT.pose names what it does: 'landscape' films the view with a phone, taken from a recording of
+ * (see the README, step 1): without it a wooden stand-in makes the movement (standin.js). SHOT.pose names what it does: 'landscape' films the view with a phone, taken from a recording of
  * a person (tools/mocap), the part from SHOT.from to SHOT.until seconds. Each movement is made for one character: with another
  * one, `npm run character` makes it anew.
  */
 const CHARACTER = '/avatar/character.glb'
 const MOVES = { landscape: '/avatar/moves/landscape.glb' }
-const missing = () => { throw new Error("No character yet: public/avatar/character.glb is missing or can't be read. See step 1 in the README.") }
+/** The dev server answers with a page of its own for a file that is not there, hence the kind. */
+const there = url => fetch(url, { method: 'HEAD' }).then(r => r.ok && !/html/.test(r.headers.get('content-type')), () => false)
+const unreadable = () => { throw new Error("public/avatar/character.glb can't be read. Make it again: step 1 in the README.") }
 
 /** The phone's silver finish; the file itself is burgundy. */
 const SILVER = {
@@ -54,17 +57,21 @@ export async function makeFigure({ ground = landHeight } = {}) {
   const loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('/draco/'))
   const move = MOVES[SHOT.pose]
   if (!move) throw new Error(`No movement is called ${SHOT.pose}: they are ${Object.keys(MOVES).join(', ')}.`)
-  const [gltf, moves] = await Promise.all([loader.loadAsync(CHARACTER).catch(missing), loader.loadAsync(move)])
+  const [gltf, moves] = await Promise.all([there(CHARACTER).then(yes => (yes ? loader.loadAsync(CHARACTER).catch(unreadable) : null)), loader.loadAsync(move)])
+  if (!gltf) console.warn('No character yet: this is a wooden stand-in. For a character see step 1 in the README.')
+  const body = gltf?.scene ?? moves.scene
   const group = new Group()
-  group.add(gltf.scene)
   group.rotation.y = MathUtils.degToRad(SHOT.yaw)
   group.position.y = ground(0, 0)
-  const bones = {}
-  gltf.scene.traverse((o) => {
+  // The stand-in is made before anything turns or moves it.
+  const bones = gltf ? {} : dress(body), skin = new Set()
+  group.add(body)
+  body.traverse((o) => {
     if (o.isBone) bones[o.name.replace(/^mixamorig[:_]?/, '')] = o
     if (o.isMesh) {
       o.castShadow = o.receiveShadow = true
       o.frustumCulled = false
+      skin.add(o.material)
       // Seen by the sun's own view as well as the camera's (see meadow.js).
       o.layers.enable(1)
       for (const t of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) if (o.material[t]) o.material[t].anisotropy = 16
@@ -80,7 +87,7 @@ export async function makeFigure({ ground = landHeight } = {}) {
     phone.quaternion.fromArray(about.phone.turn)
     bones.RightHand.add(phone)
   }
-  const mixer = new AnimationMixer(gltf.scene)
+  const mixer = new AnimationMixer(body)
   const clip = moves.animations[0]
   mixer.clipAction(clip).play()
   /** How long the film is, and how many seconds of the recording go into one of its own. */
@@ -107,5 +114,5 @@ export async function makeFigure({ ground = landHeight } = {}) {
     }
   }
   at(0)
-  return { group, at, middle, bones, length, about, face: () => bones.Head.getWorldPosition(v()) }
+  return { group, at, middle, bones, skin, length, about, face: () => bones.Head.getWorldPosition(v()) }
 }

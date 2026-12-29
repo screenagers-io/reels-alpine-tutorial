@@ -1,12 +1,13 @@
 /**
  * The bar under the picture: play, the scene's time, and the light. The light follows the scene until it is moved by hand;
  * "Follow the scene" gives it back. "Camera zoom" lets the camera move in, or keeps it still, and
- * "Reel" shows the tiles and the year in front, "Cloth" makes the tiles cloth or flat, "Labels" shows which file is on which. Space plays and holds, the arrow keys
- * step, Z is the zoom, R the reel, C the cloth, L the labels, S saves a picture, H hides the bar.
+ * "Reel" shows the tiles and the year in front, "Cloth" makes the tiles cloth or flat, "Labels" shows which file is on which, and
+ * "Loop" begins the film again after its end. Space plays and holds, the arrow keys
+ * step, Z is the zoom, R the reel, C the cloth, L the labels, O the loop, S saves a picture, H hides the bar.
  */
-export function makeControls({ length, darkAt, onMoment, onLight, zoom, onZoom, reel, onReel, cloth, onCloth, labels, onLabels, onSave }) {
+export function makeControls({ length, darkAt, onMoment, onLight, zoom, onZoom, reel, onReel, cloth, onCloth, labels, onLabels, loop, onLoop, onSave }) {
   const $ = id => document.getElementById(id)
-  const bar = $('bar'), play = $('play'), scene = $('scene'), light = $('light'), follow = $('follow'), closer = $('zoom'), tiles = $('tiles'), fabric = $('cloth'), marks = $('labels'), clock = $('clock')
+  const bar = $('bar'), play = $('play'), scene = $('scene'), light = $('light'), follow = $('follow'), closer = $('zoom'), tiles = $('tiles'), fabric = $('cloth'), marks = $('labels'), again = $('loop'), clock = $('clock')
   const said = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
   scene.max = length.toFixed(2)
   // The scene's track wears the light it will have there.
@@ -53,8 +54,10 @@ export function makeControls({ length, darkAt, onMoment, onLight, zoom, onZoom, 
   fabric.addEventListener('change', () => onCloth(fabric.checked))
   marks.checked = labels; marks.disabled = !reel
   marks.addEventListener('change', () => onLabels(marks.checked))
+  again.checked = loop
+  again.addEventListener('change', () => onLoop(again.checked))
   // Ticked with the mouse, a box lets go of the keyboard again, so that Space still plays.
-  for (const box of [follow, closer, tiles, fabric, marks]) box.parentElement.addEventListener('click', (e) => { if (e.detail) setTimeout(() => box.blur()) })
+  for (const box of [follow, closer, tiles, fabric, marks, again]) box.parentElement.addEventListener('click', (e) => { if (e.detail) setTimeout(() => box.blur()) })
   $('save').addEventListener('click', onSave)
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return
@@ -65,6 +68,7 @@ export function makeControls({ length, darkAt, onMoment, onLight, zoom, onZoom, 
     if (e.key === 'r') tiles.click()
     if (e.key === 'c') fabric.click()
     if (e.key === 'l') marks.click()
+    if (e.key === 'o') again.click()
     if (e.key === 'h') bar.classList.toggle('gone')
   })
   // A button keeps the focus after a click, and Space would then press it twice.

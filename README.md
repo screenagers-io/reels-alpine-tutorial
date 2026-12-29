@@ -9,10 +9,22 @@
 Make a 20-second showreel in the browser: a character copies **your own movement** from an ordinary video, real mountains stand behind
 it, day turns to night, and **your reels** hang in front on tiles of cloth that are pulled away one by one. Drawn with three.js on WebGPU.
 
+## See it running
+
+With [git](https://git-scm.com), [Node.js](https://nodejs.org) 20.19 or newer and Chrome installed, paste this one line into a terminal:
+
+    git clone https://github.com/screenagers-io/reels-alpine-tutorial.git; cd reels-alpine-tutorial; npm start
+
+It downloads everything, starts the page on your computer and opens it in Chrome, where the film plays round and round. The first time takes a few minutes. A wooden
+figure stands in until you add a character. Ctrl+C in the terminal ends it; `npm start` in the folder starts it again.
+
+If PowerShell says that running scripts is disabled, write `npm.cmd` instead of `npm`, here and below.
+
 ## The short way
 
 | You want to | Command | Or tell [Claude Code](https://claude.com/claude-code) |
 | --- | --- | --- |
+| see the demo | `npm start` | "run the demo" |
 | get a character | `npm run character -- character.fbx` | "use this character" |
 | move it like you | `npm run mocap -- my-video.mp4` | "track my body and rig the model" |
 | show your work | `npm run reels` | "insert my reels, check their aspect ratio" |
@@ -20,7 +32,7 @@ it, day turns to night, and **your reels** hang in front on tiles of cloth that 
 | make the film | `npm run film`, then `npm run showreel` | "render my showreel" |
 
 The right-hand column works because this repository tells Claude Code how to do each step ([CLAUDE.md](CLAUDE.md) and `.claude/skills/`). You don't
-need it: the commands do the same.
+need it: the commands do the same. Other tools that read these files, such as Antigravity, can follow them too.
 
 ## What you need
 
@@ -52,7 +64,8 @@ Then, once:
 
 ## 1. The character
 
-The character is not in this repository, as the Unreal mannequin belongs to Epic Games. Get it, or another one:
+The character is not in this repository, as the Unreal mannequin belongs to Epic Games; until you add one, a wooden figure makes the movement. Get the mannequin, or
+another one:
 
 - The one in the pictures: ["Unreal engine character" by beaverbot22](https://sketchfab.com/3d-models/none-1b69d7d9669447a09ec7cae5c9e90a03) on Sketchfab. Download it in its
   original format (FBX) and unzip it.
@@ -65,7 +78,7 @@ Then:
     npm run dev
 
 The first line converts it (1.83 m tall; `--height` for another size) and gives it the movement of the film. The second shows the page:
-open http://127.0.0.1:5199 and wait, it takes a minute or so to load. Space plays, the arrow keys step, S saves a picture. The long slider goes
+open http://127.0.0.1:5199 and wait, it takes a minute or so to load. Space plays, the arrow keys step, S saves a picture, and "Loop" begins the film again after its end. The long slider goes
 through the film, the short one sets the time of day.
 
 ## 2. Track your body
@@ -167,6 +180,7 @@ The settings that matter most are in `src/shot.js`. Any of them can be tried in 
 | Setting | What it does |
 | --- | --- |
 | `time` | `day-to-night`, `day` or `night` |
+| `loop` | `1`: on the page the film begins again after its end; `0`: it stops there |
 | `title` | the year on the figure's chest at the start; any short text, or nothing |
 | `duskFrom`, `duskUntil` | when it gets dark, in shares of the film |
 | `azimuth` | which mountains stand behind the figure |

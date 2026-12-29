@@ -4,6 +4,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "start": "node tools/start.mjs",
     "dev": "vite --port 5199 --strictPort",
     "character": "node tools/character/convert.mjs",
     "mocap:setup": "node tools/mocap/setup.mjs",
