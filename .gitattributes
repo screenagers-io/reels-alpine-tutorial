@@ -1,0 +1,14 @@
+# Auto detect text files and perform LF normalization
+* text=auto eol=lf
+
+# Never touch the bytes of these
+*.blend binary
+*.bin binary
+*.npz binary
+*.hdr binary
+*.glb binary
+*.wasm binary
+*.mp4 binary
+*.webp binary
+*.jpg binary
+*.png binary

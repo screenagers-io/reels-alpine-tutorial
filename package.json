@@ -1,0 +1,24 @@
+{
+  "name": "reels-alpine-tutorial",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5199 --strictPort",
+    "character": "node tools/character/convert.mjs",
+    "mocap:setup": "node tools/mocap/setup.mjs",
+    "mocap": "node tools/mocap/mocap.mjs",
+    "reels": "node tools/reel/prepare.mjs",
+    "still": "node tools/capture.mjs",
+    "film": "node tools/capture.mjs --film",
+    "showreel": "node tools/reel/film.mjs renders/showreel.mp4 --over renders/film"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0",
+    "vite": "^7.0.0"
+  }
+}

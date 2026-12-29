@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Showreel: a figure in the alpine meadow</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b1114; overflow: hidden; font: 13px/1.4 system-ui, sans-serif; color: #e6edef; }
+  #frame { position: absolute; inset: 0; display: grid; place-items: center; }
+  canvas { display: block; max-width: 100vw; max-height: 100vh; grid-area: 1 / 1; }
+  #reel { z-index: 1; pointer-events: none; }
+  #note, #bar { z-index: 2; }
+  #note { position: absolute; left: 16px; top: 14px; padding: 6px 10px; border-radius: 6px; background: rgb(8 14 17 / .72); white-space: pre-line; }
+  #note:empty, [hidden] { display: none !important; }
+  #bar { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; box-sizing: border-box; width: min(920px, calc(100vw - 32px));
+    display: grid; grid-template-columns: 40px 1fr auto; gap: 6px 14px; align-items: center; padding: 12px 18px 12px 12px;
+    border-radius: 14px; background: rgb(8 14 17 / .74); backdrop-filter: blur(14px); transition: opacity .5s; }
+  #bar.quiet { opacity: 0; }
+  #bar.gone { display: none; }
+  #bar button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; border-radius: 8px; }
+  #play { width: 40px; height: 40px; background: rgb(255 255 255 / .1) !important; border-radius: 50% !important; display: grid; place-items: center; }
+  #play:hover, #save:hover { background: rgb(255 255 255 / .18) !important; }
+  #play svg { width: 16px; height: 16px; fill: currentColor; }
+  #play .hold, #play.on .go { display: none; }
+  #play.on .hold { display: block; }
+  #clock { font-variant-numeric: tabular-nums; min-width: 84px; text-align: right; }
+  .light { grid-column: 2; display: grid; grid-template-columns: auto minmax(80px, 260px) auto 1fr; gap: 10px; align-items: center; color: #b9c6cb; }
+  .ticks { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-left: 10px; }
+  .ticks label { display: flex; gap: 6px; align-items: center; cursor: pointer; white-space: nowrap; }
+  .light input[type=checkbox] { accent-color: #e1ff00; margin: 0; }
+  #save { padding: 5px 9px; color: #b9c6cb !important; justify-self: end; white-space: nowrap; }
+  input[type=range] { appearance: none; width: 100%; height: 24px; margin: 0; background: none; cursor: pointer; }
+  input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--track); }
+  input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--track); }
+  input[type=range]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -5px; border-radius: 5px; background: #e1ff00; border: 0; }
+  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 5px; background: #e1ff00; border: 0; }
+  :focus-visible { outline: 2px solid #e1ff00; outline-offset: 3px; border-radius: 6px; }
+  @media (max-width: 640px) { .light { grid-column: 1 / -1; grid-template-columns: auto 1fr auto; } .ticks { grid-column: 1 / -1; margin: 0; } #save { display: none; } }
+</style>
+</head>
+<body>
+<div id="frame"><canvas id="reel"></canvas></div>
+<div id="note" role="status">Loading the meadow. This can take a minute.</div>
+<div id="bar" role="group" aria-label="Scene controls" hidden>
+  <button id="play" type="button" aria-label="Play">
+    <svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>
+    <svg class="hold" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
+  </button>
+  <input id="scene" type="range" min="0" max="1" step="0.01" value="0" aria-label="Scene time">
+  <span id="clock"></span>
+  <div class="light">
+    <span>Day</span>
+    <input id="light" type="range" min="0" max="1" step="0.005" value="0" aria-label="Light, from day to night">
+    <span>Night</span>
+    <div class="ticks">
+      <label><input id="follow" type="checkbox" checked> Follow the scene</label>
+      <label><input id="zoom" type="checkbox" checked> Camera zoom</label>
+      <label><input id="tiles" type="checkbox" checked> Reel</label>
+      <label><input id="cloth" type="checkbox" checked> Cloth</label>
+      <label><input id="labels" type="checkbox"> Labels</label>
+    </div>
+  </div>
+  <button id="save" type="button">Save picture</button>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

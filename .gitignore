@@ -1,0 +1,34 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+
+# The character: get your own (README, step 1)
+/public/avatar/character.glb
+
+# Your films and pictures, and their copies: only the placeholders are in the repository
+/reels/**
+!/reels/**/
+!/reels/**/placeholder-*
+/public/reel/*
+!/public/reel/reel.json
+!/public/reel/names.json
+!/public/reel/placeholder-*
+
+# Your own movement
+/mocap/*
+!/mocap/landscape-track.npz
+
+# Made here, or downloaded for it
+/renders/
+/terrain/
+/GEM-X/
+
+# Local settings, logs and system files
+.env
+.env.*
+.claude/settings.local.json
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
