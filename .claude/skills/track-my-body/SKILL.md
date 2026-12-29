@@ -8,7 +8,7 @@ description: Turns a video of a person into the character's movement. Use when t
 1. **The video.** Ask for its path if there is none. Look at it with `ffprobe` and at two or three frames: one person, whole from head to feet, camera still. If the feet are cut
    off or the camera moves, say so and give the filming tips of README step 2 before spending twenty minutes on it.
 2. **The character.** `public/avatar/character.glb` must be there; if not, do README step 1 first.
-3. **The tracker.** If `npm run mocap` says that GEM-X is missing, tell the user that it needs an NVIDIA card and about 12 GB, that its models come under the NVIDIA Open Model
+3. **The tracker.** If `npm run mocap` says that GEM-X is missing, tell the user that it needs an NVIDIA card with 6 GB or more and about 12 GB of disk, that its models come under the NVIDIA Open Model
    License, and ask before running `npm run mocap:setup`. With `-- --gemx DIR`, or the variable `GEMX`, it goes to another drive.
 4. **Track and rig**, in the background, as it takes about 20 minutes for a minute of video:
 

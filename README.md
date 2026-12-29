@@ -24,11 +24,27 @@ need it: the commands do the same.
 
 ## What you need
 
-- [Node.js](https://nodejs.org) 20.19 or newer, Chrome, [ffmpeg](https://ffmpeg.org), and a strong graphics card. Made on an RTX 5070 Ti laptop with
-  12 GB; nothing smaller was tried.
+### The computer
+
+| | Minimum | Good |
+| --- | --- | --- |
+| **Graphics card** | NVIDIA GTX 16 or RTX 20 series or newer, with 6 GB | NVIDIA RTX 40 or 50 series, with 8 GB or more |
+| **Processor** | Intel Core i5 or AMD Ryzen 5, 6 cores | Intel Core i7 or AMD Ryzen 7, 8 cores or more |
+| **RAM** | 16 GB | 32 GB |
+| **Free disk space** | 5 GB, or 20 GB with body tracking | the same, on an SSD |
+
+Everything was made and tested on one laptop: RTX 5070 Ti (12 GB), Core Ultra 9 275HX, 32 GB of RAM, Windows 11. **The minimum is worked out from what was measured there, not
+tried on a smaller computer:** body tracking took 4.3 GB of graphics memory and up to 10 GB of RAM, rendering the film in Full HD 1 GB and 2 GB. With a 6 GB card, close other programs
+while it tracks. A slower card should make the same film, only more slowly.
+
+Body tracking works **only with an NVIDIA graphics card**. AMD, Intel and Apple graphics may be able to show the page and render the film, but that was not tried.
+
+### The programs
+
+- [Node.js](https://nodejs.org) 20.19 or newer, Chrome and [ffmpeg](https://ffmpeg.org).
 - [Blender](https://www.blender.org) (5.1 was used), once, to convert the character.
 - Python with `numpy`, or [uv](https://docs.astral.sh/uv), to put the movement on the character.
-- Only to track your own video: an **NVIDIA graphics card**, git, uv, and about 12 GB of disk.
+- Only to track your own video: git and uv.
 
 Then, once:
 
