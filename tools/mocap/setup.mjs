@@ -22,6 +22,11 @@ const run = (cmd, args, cwd = dir) => {
   if (error?.code === 'ENOENT') { console.error(`${cmd} is not installed.${cmd === 'uv' ? ' Get it from https://docs.astral.sh/uv' : ''}`); process.exit(1) }
   if (status) { console.error(`\nThis step did not work. Run the command again to go on from here.`); process.exit(1) }
 }
+// Said before anything is downloaded. The driver of every NVIDIA card brings nvidia-smi along.
+if (spawnSync('nvidia-smi', ['-L'], { stdio: 'ignore' }).status !== 0) {
+  console.error('CAUTION: GEM-X works only with an NVIDIA graphics card, and none was found here (nvidia-smi does not answer).\nIf there is one, install its driver first. If not, see step 2 in the README for what you can do without it.')
+  process.exit(1)
+}
 console.log(`GEM-X goes to ${dir}`)
 if (!existsSync(join(dir, '.git'))) run('git', ['clone', 'https://github.com/NVlabs/GEM-X.git', dir], process.cwd())
 run('git', ['checkout', '--quiet', COMMIT])

@@ -28,7 +28,7 @@ need it: the commands do the same.
   12 GB; nothing smaller was tried.
 - [Blender](https://www.blender.org) (5.1 was used), once, to convert the character.
 - Python with `numpy`, or [uv](https://docs.astral.sh/uv), to put the movement on the character.
-- Only to track your own video: an NVIDIA card, git, uv, and about 12 GB of disk.
+- Only to track your own video: an **NVIDIA graphics card**, git, uv, and about 12 GB of disk.
 
 Then, once:
 
@@ -53,6 +53,11 @@ open http://127.0.0.1:5199 and wait, it takes a minute or so to load. Space play
 through the film, the short one sets the time of day.
 
 ## 2. Track your body
+
+> [!CAUTION]
+> **Tracking your own video works only with an NVIDIA graphics card.** It uses NVIDIA's GEM-X, which needs CUDA: AMD, Intel and Apple graphics are not
+> supported. Without an NVIDIA card, use the movement that is included, or track the video on a computer that has one and copy its `mocap/my-video.npz`
+> over: `npm run mocap -- mocap/my-video.npz` puts it on the character without GEM-X.
 
 The movement in the film was tracked from a phone video and is in the repository (`mocap/landscape-track.npz`), so you can skip this at first.
 
